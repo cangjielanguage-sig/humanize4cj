@@ -24,7 +24,6 @@ const TByte = GByte * 1000
 const PByte = TByte * 1000
 const EByte = PByte * 1000
 
-public class Bytes {
 	let bytesSizeTable = HashMap<String, UInt64> (
     	("b",   Byte),
 		("kib", KiByte),
@@ -138,4 +137,3 @@ public class Bytes {
 
 		return (0, Some(Exception("unhandled size name: ${extra}")))
 	}
-}
