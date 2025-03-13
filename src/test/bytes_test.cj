@@ -6,7 +6,7 @@ import std.unittest.testmacro.*
 
 @Test[
     input in [
-        ("42", 42),
+        ("42": String, 42),
 		("42MB", 42000000),
 		("42MiB", 44040192),
 		("42mb", 42000000),
@@ -45,15 +45,11 @@ import std.unittest.testmacro.*
 		("12.5 EiB", uint64(12.5 * float64(EiByte)))
     ]
 ]
-
-public class BytesTest {
-    @TestCase
-    public func ParseBytesTest() {
-        let (a,b) = input
-        let (got,err) = ParseBytes(input[0])
-        if (err != None) {
-            throw Exception("Couldn't parse ${input}: ${exp}")
-        }
-        @Expect(got,exp)
+public func ParseBytesTest(input: (String,UInt64)) {
+    let (a,b) = input
+    let (got,err) = ParseBytes(input[0])
+    if (err != None) {
+        throw Exception("Couldn't parse ${input}: ${exp}")
     }
+    @Expect(got,exp)
 }
