@@ -55,13 +55,13 @@ public func parseBytesTest() {
 @Test
 public func byteErrorsTest() {
     var got: UInt64
-    try {
+    @ExpectThrows(try {
         got = parseBytes("84 JB")
         let _ = parseBytes("")
         got = parseBytes("16 EiB")
     } catch (err: Exception) {
         throw err
-    }
+    })
 }
 
 @Test
