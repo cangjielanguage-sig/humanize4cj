@@ -4,6 +4,7 @@ import humanize4cj.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
+import std.time.*
 
 @Test
 func parseBytesTest() {
@@ -70,7 +71,7 @@ func TestByteErrors() {
 
 @Test
 func TestBytes() {
-	let testList = ArrayList<(String, UInt64)>([
+	let testList = ArrayList<(String, String, String)>([
 		("bytes(0)", Bytes(0), "0 B"),
 		("bytes(1)", Bytes(1), "1 B"),
 		("bytes(803)", Bytes(803), "803 B"),
@@ -78,7 +79,7 @@ func TestBytes() {
 
 		("bytes(1024)", Bytes(1024), "1.0 kB"),
 		("bytes(9999)", Bytes(9999), "10 kB"),
-		("bytes(1MB - 1)", Bytes(MByte - Byte), "1000 kB"),
+		("bytes(1MB - 1)", Bytes(MByte - Byte1), "1000 kB"),
 
 		("bytes(1MB)", Bytes(1024 * 1024), "1.0 MB"),
 		("bytes(1GB - 1K)", Bytes(GByte - KByte), "1000 MB"),
@@ -125,4 +126,22 @@ func TestBytes() {
 
 		("bytes(5.5GB)", Bytes(UInt64(5.5 * Float64(GByte))), "5.5 GB")
 	])
+
+	for ((name, input, exp) in testList) {
+        @Expect(input, exp)
+    }
+}
+
+@Test
+func benchmarkParseBytes() {
+	let g: () -> Unit = {
+		=> ParseBytes("16.5 GB")
+		return 
+	}
+    let bytesBenchmark = Benchmark.create(
+		"BenchmarkBytes",
+		configuration:Configuration(),
+		body:g
+	)
+	bytesBenchmark.run()
 }

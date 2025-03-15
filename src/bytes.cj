@@ -4,11 +4,12 @@ import std.collection.*
 import std.math.*
 import std.unicode.*
 import std.convert.*
+import std.format.*
 
 // IEC Sizes.
 // kibis of bits
-const Byte: UInt64 = 1
-const KiByte = Byte << 10
+const Byte1: UInt64 = 1
+const KiByte = Byte1 << 10
 const MiByte = KiByte << 10
 const GiByte = MiByte << 10
 const TiByte = GiByte << 10
@@ -24,7 +25,7 @@ const TByte = GByte * 1000
 const PByte = TByte * 1000
 const EByte = PByte * 1000
 let bytesSizeTable = HashMap<String, UInt64>(
-    ("b", Byte),
+    ("b", Byte1),
     ("kib", KiByte),
     ("kb", KByte),
     ("mib", MiByte),
@@ -38,7 +39,7 @@ let bytesSizeTable = HashMap<String, UInt64>(
     ("eib", EiByte),
     ("eb", EByte),
     // Without suffix
-    ("", Byte),
+    ("", Byte1),
     ("ki", KiByte),
     ("k", KByte),
     ("mi", MiByte),
@@ -53,23 +54,23 @@ let bytesSizeTable = HashMap<String, UInt64>(
     ("e", EByte)
 )
 
-public func logn(n: Float64, b: Float64): Float64 {
+private func logn(n: Float64, b: Float64): Float64 {
     return log(n) / log(b)
 }
 
-public func humanateBytes(s: UInt64, base: Float64, sizes: ArrayList<String>): String {
+private func humanateBytes(s: UInt64, base: Float64, sizes: ArrayList<String>): String {
     if (s < 10) {
         return "${s.toString()} B"
     }
     let e = floor(logn(Float64(s), base))
     let suffix = sizes[Int64(e)]
-    let val = Int64(floor(Float64(s) / pow(base, e) * Float64(10) + 0.5)) / 10
-    var f = s.toString()
-    if (val < 10) {
-        f = "${s.toString()}.0"
+    let val = floor(Float64(s) / pow(base, e) * Float64(10) + 0.5) / 10.0
+    var f = val.format(".0").toString()
+    if (val < 10.0) {
+        f = val.format(".1").toString()
     }
 
-    return "${f}${val}${suffix}"
+    return "${f} ${suffix}"
 }
 
 // Bytes produces a human readable representation of an SI size.
@@ -136,3 +137,4 @@ public func ParseBytes(s: String): (UInt64, ?Exception) {
 
     return (0, Some(Exception("unhandled size name: ${extra}")))
 }
+
