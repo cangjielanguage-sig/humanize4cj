@@ -78,7 +78,7 @@ private func humanateBytes(s: UInt64, base: Float64, sizes: ArrayList<String>): 
 // See also: ParseBytes.
 //
 // Bytes(82854982) -> 83 MB
-public func Bytes(s: UInt64): String {
+public func bytes(s: UInt64): String {
     let sizes = ArrayList<String>("B", "kB", "MB", "GB", "TB", "PB", "EB")
     return humanateBytes(s, 1000.0, sizes)
 }
@@ -88,7 +88,7 @@ public func Bytes(s: UInt64): String {
 // See also: ParseBytes.
 //
 // IBytes(82854982) -> 79 MiB
-public func IBytes(s: UInt64): String {
+public func iBytes(s: UInt64): String {
     let sizes = ArrayList("B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB")
     return humanateBytes(s, 1024.0, sizes)
 }
@@ -100,7 +100,7 @@ public func IBytes(s: UInt64): String {
 //
 // ParseBytes("42 MB") -> 42000000, nil
 // ParseBytes("42 mib") -> 44040192, nil
-public func ParseBytes(s: String): (UInt64, ?Exception) {
+public func parseBytes(s: String): UInt64 {
     var lastDigit = 0
     var hasComma = false
     for (r in s) {
@@ -123,18 +123,17 @@ public func ParseBytes(s: String): (UInt64, ?Exception) {
     try {
         f = Float64.parse(num)
     } catch (err: IllegalArgumentException) {
-        return (0, Some(err))
+        throw ((err))
     }
 
     let extra = ((s[lastDigit..]).trim()).toLower()
     if (let Some(m) <- bytesSizeTable.get(extra)) {
         f *= Float64(m)
         if (f >= Float64(UInt64.Max)) {
-            return (0, Exception("too large: ${s}"))
+            throw (Exception("too large: ${s}"))
         }
-        return (UInt64(f), None)
+        return UInt64(f)
     }
 
-    return (0, Some(Exception("unhandled size name: ${extra}")))
+    throw ((Exception("unhandled size name: ${extra}")))
 }
-
