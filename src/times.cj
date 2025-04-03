@@ -4,24 +4,20 @@ import std.time.*
 import std.math.*
 import std.collection.*
 import std.sort.*
+import std.format.*
 
 // Seconds-based time units
 let Day = 24 * Duration.hour
 let Week     = 7 * Day
-let Month    = 30 * Day
-let Year     = 12 * Month
+let Month1    = 30 * Day
+let Year     = 12 * Month1
 let LongTime = 37 * Year
 
 // Time formats a time into a relative string.
 //
 // Time(someT) -> "3 weeks ago"
-func Time(then: DateTime): String {
-    var now = DateTime.now(timeZone: TimeZone.Local)
-    if (now <= then) {
-        return "${then - now} from now"
-    }else {
-        return  "${now - then} ago"
-    }
+public func time(then: DateTime): String {
+    return relTime(then, DateTime.now(), "ago", "from now")
 }
 
 // A RelTimeMagnitude struct contains a relative time point at which
@@ -39,7 +35,7 @@ func Time(then: DateTime): String {
 // e.g. if D is 2*time.Minute and you want to display "%d minutes %s"
 // DivBy should be time.Minute so whatever the duration is will be
 // expressed in minutes.
-class RelTimeMagnitude {
+public class RelTimeMagnitude {
     let D: Duration
     let Format: String
     let DivBy: Duration
@@ -63,10 +59,10 @@ let defaultMagnitudes = ArrayList<RelTimeMagnitude>(
         RelTimeMagnitude(2 * Day, "1 day %s", Duration.day),
         RelTimeMagnitude(Week, "%d days %s", Day),
         RelTimeMagnitude(2 * Week, "1 week %s", 7 * Duration.day),
-        RelTimeMagnitude(Month, "%d weeks %s", Week),
-        RelTimeMagnitude(2 * Month, "1 month %s", 30 * Duration.day),
-        RelTimeMagnitude(Year, "%d months %s", Month),
-        RelTimeMagnitude(18 * Month, "1 year %s", Duration.day),
+        RelTimeMagnitude(Month1, "%d weeks %s", Week),
+        RelTimeMagnitude(2 * Month1, "1 month %s", 30 * Duration.day),
+        RelTimeMagnitude(Year, "%d months %s", Month1),
+        RelTimeMagnitude(18 * Month1, "1 year %s", Duration.day),
         RelTimeMagnitude(2 * Year, "2 years %s", Duration.day),
         RelTimeMagnitude(LongTime, "%d years %s", Year),
         RelTimeMagnitude(Duration.Max, "a long while %s", Duration.day)
@@ -80,11 +76,11 @@ let defaultMagnitudes = ArrayList<RelTimeMagnitude>(
 // the label corresponding to the smaller time is applied.
 //
 // RelTime(timeInPast, timeInFuture, "earlier", "later") -> "3 weeks earlier"
-func RelTime(a:DateTime, b: DateTime, albl: String, blbl: String): String {
-	return CustomRelTime(a, b, albl, blbl, defaultMagnitudes)
+public func relTime(a:DateTime, b: DateTime, albl: String, blbl: String): String {
+	return customRelTime(a, b, albl, blbl, defaultMagnitudes)
 }
 
-func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration): Int {
+public func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration): Int {
     var l = 0
     var r = magnitudes.size - 1
     while (l <= r) {
@@ -104,7 +100,7 @@ func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration)
 // In addition to the generic time delta string (e.g. 5 minutes), the
 // labels are used applied so that the label corresponding to the
 // smaller time is applied.
-func CustomRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitudes: ArrayList<RelTimeMagnitude>): String {
+public func customRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitudes: ArrayList<RelTimeMagnitude>): String {
 	var lbl = albl
 	var diff = b - a
 
@@ -119,14 +115,14 @@ func CustomRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitud
 		n = magnitudes.size - 1
 	}
 	var mag = magnitudes[n]
-	let args = ArrayList<Any>()
+	var args = mag.Format
 	var escaped = false
 	for (c in mag.Format) {
         var ch = Rune(c)
 		if (escaped) {
-			match (ch) {
-			    case r's'=> mag.Format.replace('%s',lbl)
-			    case r'd'=> mag.Format.replace('%d',(diff/mag.DivBy).toString())
+			args = match (ch) {
+			    case r's'=> args.replace('%s',lbl)
+			    case r'd'=> args.replace('%d',(floor(diff/mag.DivBy)).format(".0").toString())
                 case _=> continue
 			}
 			escaped = false
@@ -134,5 +130,5 @@ func CustomRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitud
 			escaped = (ch == r'%')
 		}
 	}
-	return mag.Format
+	return args
 }
