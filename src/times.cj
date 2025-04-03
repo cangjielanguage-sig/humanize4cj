@@ -134,5 +134,6 @@ func CustomRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitud
 			escaped = (ch == r'%')
 		}
 	}
+    var fmt = mag.Format
 	return mag.Format
 }
