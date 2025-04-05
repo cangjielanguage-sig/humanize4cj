@@ -119,7 +119,7 @@ public func floatFormatTest() {
         let got = formatFloat(test.format, test.num)
         @Expect(got, test.formatted)
     }
-
+    
     // Test a single integer
     let got = formatFloat("#", 12345.0)
     @Expect(got, "12345.000000000")
