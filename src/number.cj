@@ -2,6 +2,8 @@ package humanize4cj
 
 import std.math.*
 import std.collection.*
+import std.format.*
+import std.convert.*
 
 var renderFloatPrecisionMultipliers = [
     1.0,
@@ -73,7 +75,7 @@ public func formatFloat(format: String, n: Float64): String {
             //        +0000
             if (formatIndx[0] == 0) {
                 if (Rune(format[formatIndx[0]]) != r'+') {
-                    return "FormatFloat(): invalid positive sign directive"
+                    throw Exception("FormatFloat(): invalid positive sign directive")
                 }
                 positiveStr = "+"
                 formatIndx.remove(0)
@@ -87,7 +89,7 @@ public func formatFloat(format: String, n: Float64): String {
             // 000,000.00
             if (formatIndx.size == 2) {
                 if ((formatIndx[1] - formatIndx[0]) != 4) {
-                    return "FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers"
+                    throw Exception("FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers")
                 }
                 thousandStr = String(Rune((format[formatIndx[0]])))
                 formatIndx.remove(0)
@@ -105,8 +107,50 @@ public func formatFloat(format: String, n: Float64): String {
             }
         }
     }
-    return ""
+
+    var n1 = n
+    var signStr: String
+    if (n1 >= 0.000000001) {
+        signStr = positiveStr
+    } else if (n1 <= -0.000000001) {
+        signStr = negativeStr
+        n1 = -n1
+    } else {
+        signStr = ""
+        n1 = 0.0
+    }
+
+    // split number into integer and fractional parts
+    let intf = trunc(n1 + renderFloatPrecisionRounders[precision])
+    let fracf = n1 + renderFloatPrecisionRounders[precision] - intf
+
+    // generate integer part string
+    var intStr = intf.format(".0")
+
+    // add thousand separator if required
+    if (thousandStr.size > 0) {
+        var i = intStr.size
+        while (i > 3) {
+            i -= 3
+            intStr = intStr[..i] + thousandStr + intStr[i..]
+        }
+    }
+
+    if (precision == 0) {
+        return signStr + intStr
+    }
+
+    // generate fractional part
+    var fracStr = (trunc(fracf * renderFloatPrecisionMultipliers[precision])).format(".0")
+    // may need padding
+    if (fracStr.size < precision) {
+        fracStr = fracStr.padLeft(precision, padding: '0')
+    }
+
+    return signStr + intStr + decimalStr + fracStr
+
 }
+
 
 // FormatInteger produces a formatted number as string.
 // See FormatFloat.
