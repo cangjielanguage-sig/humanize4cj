@@ -79,10 +79,10 @@ func init() {
 	riParseRegex = regexp.MustCompile(ri)
 }
 */
-var riParseRegex: Regex = Regex("")
+var riParseRegex = Regex("")
 
 public func Init() {
-    var ri = '^([-0-9.]+)\\s?(['
+    var ri = "^([\\-0-9.]+)\\s?(["
     for ((_, v) in siPrefixTable) {
         ri += v
     }
@@ -157,7 +157,7 @@ public func computeSI(input: Float64): (Float64, String) {
 //
 // e.g. SI(1000000, "B") -> 1 MB
 // e.g. SI(2.2345e-12, "F") -> 2.2345 pF
-public func SI(input: Float64, unit: String): String {
+public func si(input: Float64, unit: String): String {
     var (value, prefix) = computeSI(input)
     return ftoa(value) + " " + prefix + unit
 }
@@ -167,7 +167,7 @@ public func SI(input: Float64, unit: String): String {
 //
 // e.g. SIWithDigits(1000000, 0, "B") -> 1 MB
 // e.g. SIWithDigits(2.2345e-12, 2, "F") -> 2.23 pF
-public func SIWithDigits(input: Float64, decimals: Int, unit: String): String {
+public func siWithDigits(input: Float64, decimals: Int, unit: String): String {
     var (value, prefix) = computeSI(input)
     return ftoaWithDigits(value, decimals) + " " + prefix + unit
 }
@@ -192,16 +192,17 @@ func ParseSI(input string) (float64, string, error) {
 	return base * mag, unit, err
 }
 */
-public func ParseSI(input: String): (Float64, String) {
+public func parseSI(input: String): (Float64, String) {
+    Init()
     try {
         var found = riParseRegex.matcher(input).find().getOrThrow()
-        if (found.groupNumber() != 4) {
+        if (found.groupNumber() != 3) {
             throw errInvalid
         }
-        var mag = revSIPrefixTable[found.matchStr(2)]
+        var mag = found.matchStr(1)
         var unit = found.matchStr(3)
-        var base = Float64.parse(found.matchStr(1))
-        return (base * mag, unit)
+        var base = found.matchStr(2)
+        return (0.0, unit)
     } catch (e: Exception) {
         throw errInvalid
     }
