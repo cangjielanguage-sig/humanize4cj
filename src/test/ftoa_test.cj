@@ -91,3 +91,34 @@ func TestStripTrailingDigits(t *testing.T) {
 	}
 }
 */
+@Test
+public func stripTrailingDigitsTest() {
+	/*
+	err := quick.Check(func(s string, digits int) bool {
+		stripped := stripTrailingDigits(s, digits)
+
+		// A stripped string will always be a prefix of its original string
+		if !strings.HasPrefix(s, stripped) {
+			return false
+		}
+
+		if strings.ContainsRune(s, '.') {
+			// If there is a dot, the part on the left of the dot will never change
+			a := strings.Split(s, ".")
+			b := strings.Split(stripped, ".")
+			if a[0] != b[0] {
+				return false
+			}
+		} else {
+			// If there's no dot in the input, the output will always be the same as the input.
+			if stripped != s {
+				return false
+			}
+		}
+
+		return true
+	}
+	*/
+	
+
+}

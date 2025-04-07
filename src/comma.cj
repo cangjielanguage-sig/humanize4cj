@@ -4,6 +4,7 @@ import std.math.*
 import std.collection.*
 import std.io.*
 import std.math.numeric.*
+import std.format.*
 // Comma produces a string form of the given number in base 10 with
 // commas after every three orders of magnitude.
 //
@@ -52,19 +53,31 @@ public func commaf(val: Float64): String {
     }
 
     var comma = ','
-    var parts = v.toString().split('.')
+
+    var v1 = v.format("")
+    if (v1.contains(".")) {
+        while (v1.endsWith("0")) {
+            v1 = v1[..v1.size-1] // 去掉末尾的零
+        }
+		if (v1.endsWith(".")) {
+			v1 = v1[..v1.size-1] // 如果只剩小数点，去掉它
+		}
+    }
+
+    var parts = v1.split('.')
     var pos = 0
     if (parts[0].size % 3 != 0) {
         pos += parts[0].size % 3
-        buf.append(parts[0][0..pos])
+        buf.append(parts[0][..pos])
         buf.append(comma)
     }
-    for (i in pos..parts[0].size) {
-        buf.append(parts[0][i..i+3])
+    while (pos < parts[0].size) {
+        buf.append(parts[0][pos..pos+3])
         buf.append(comma)
+        pos += 3
     }
     var bufStr = buf.toString()
-    bufStr = bufStr[..-1]
+    bufStr = bufStr[..bufStr.size - 1]
     buf = StringBuilder(bufStr)
 
     if (parts.size > 1) {
