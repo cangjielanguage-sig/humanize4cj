@@ -39,7 +39,7 @@ var siPrefixTable = HashMap<Float64, String>(
         (-15.0, "f"), // femto
         (-12.0, "p"), // pico
         (-9.0, "n"),  // nano
-        (-6.0, "µ"),  // micro
+        (-6.0, "u"),  // micro
         (-3.0, "m"),  // milli
         (0.0, ""),    //
         (3.0, "k"),   // kilo
@@ -199,12 +199,12 @@ public func parseSI(input: String): (Float64, String) {
         if (found.groupNumber() != 3) {
             throw errInvalid
         }
-        var mag = found.matchStr(1)
+        var mag = revSIPrefixTable[found.matchStr(2)]
         var unit = found.matchStr(3)
-        var base = found.matchStr(2)
-        return (0.0, unit)
+        var base = Float64.parse(found.matchStr(1))
+        return (base * mag, unit)
     } catch (e: Exception) {
-        throw errInvalid
+        throw e
     }
 }
 
