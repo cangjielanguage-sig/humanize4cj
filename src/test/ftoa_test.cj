@@ -91,6 +91,7 @@ func TestStripTrailingDigits(t *testing.T) {
 	}
 }
 */
+//TODO
 @Test[s in random(), digits in random()]
 public func stripTrailingDigitsTest(s: String, digits: Int) {
 	func tmp(s: String, digits: Int) {

@@ -20,7 +20,7 @@ public func bigCommaf(val: Decimal): String {
             v1 = v1[..v1.size - 1] 
         }
         if (v1.endsWith(".")) {
-            v1 = v1[..v1.size - 1]
+            v1 = v1[..v1.size - 1] 
         }
     }
 
