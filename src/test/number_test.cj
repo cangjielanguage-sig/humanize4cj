@@ -52,18 +52,16 @@ public func floatFormatTest() {
         let got = formatFloat(test.format, test.num)
         @Expect(got, test.formatted)
     }
-    
+
     // Test a single integer
     let got = formatFloat("#", 12345.0)
     @Expect(got, "12345.000000000")
 
     // Test the things that could panic
     let panictests = ArrayList<TestStruct>(
-        [
-            TestStruct("FormatFloat(): invalid positive sign directive", "-", 12345.6789, "12,345.68"),
-            TestStruct("FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers", "0.01", 12345.6789, "12,345.68")
-        ]
-    )
+        [TestStruct("FormatFloat(): invalid positive sign directive", "-", 12345.6789, "12,345.68"),
+            TestStruct("FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers", "0.01",
+            12345.6789, "12,345.68")])
     for (test in panictests) {
         var didPanic = false
         var message: Any

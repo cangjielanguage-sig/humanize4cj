@@ -8,9 +8,9 @@ import std.format.*
 
 // Seconds-based time units
 let Day = 24 * Duration.hour
-let Week     = 7 * Day
-let Month1    = 30 * Day
-let Year     = 12 * Month1
+let Week = 7 * Day
+let Month1 = 30 * Day
+let Year = 12 * Month1
 let LongTime = 37 * Year
 
 // Time formats a time into a relative string.
@@ -76,8 +76,8 @@ let defaultMagnitudes = ArrayList<RelTimeMagnitude>(
 // the label corresponding to the smaller time is applied.
 //
 // RelTime(timeInPast, timeInFuture, "earlier", "later") -> "3 weeks earlier"
-public func relTime(a:DateTime, b: DateTime, albl: String, blbl: String): String {
-	return customRelTime(a, b, albl, blbl, defaultMagnitudes)
+public func relTime(a: DateTime, b: DateTime, albl: String, blbl: String): String {
+    return customRelTime(a, b, albl, blbl, defaultMagnitudes)
 }
 
 public func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration): Int {
@@ -100,35 +100,35 @@ public func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Du
 // In addition to the generic time delta string (e.g. 5 minutes), the
 // labels are used applied so that the label corresponding to the
 // smaller time is applied.
-public func customRelTime(a:DateTime, b: DateTime, albl: String, blbl: String, magnitudes: ArrayList<RelTimeMagnitude>): String {
-	var lbl = albl
-	var diff = b - a
+public func customRelTime(a: DateTime, b: DateTime, albl: String, blbl: String, magnitudes: ArrayList<RelTimeMagnitude>): String {
+    var lbl = albl
+    var diff = b - a
 
-	if (a >= b) {
-		lbl = blbl
-		diff = a - b
-	}
+    if (a >= b) {
+        lbl = blbl
+        diff = a - b
+    }
 
     var n = findFirstMagnitude(magnitudes, diff)
 
-	if (n >= magnitudes.size) {
-		n = magnitudes.size - 1
-	}
-	var mag = magnitudes[n]
-	var args = mag.Format
-	var escaped = false
-	for (c in mag.Format) {
+    if (n >= magnitudes.size) {
+        n = magnitudes.size - 1
+    }
+    var mag = magnitudes[n]
+    var args = mag.Format
+    var escaped = false
+    for (c in mag.Format) {
         var ch = Rune(c)
-		if (escaped) {
-			args = match (ch) {
-			    case r's'=> args.replace('%s',lbl)
-			    case r'd'=> args.replace('%d',(floor(diff/mag.DivBy)).format(".0").toString())
-                case _=> continue
-			}
-			escaped = false
-		} else {
-			escaped = (ch == r'%')
-		}
-	}
-	return args
+        if (escaped) {
+            args = match (ch) {
+                case r's' => args.replace('%s', lbl)
+                case r'd' => args.replace('%d', (floor(diff / mag.DivBy)).format(".0").toString())
+                case _ => continue
+            }
+            escaped = false
+        } else {
+            escaped = (ch == r'%')
+        }
+    }
+    return args
 }

@@ -3,7 +3,7 @@ package humanize4cj
 public func ordinal(x: Int): String {
     var suffix = "th"
     match (x % 10) {
-        case 1 => 
+        case 1 =>
             if (x % 100 != 11) {
                 suffix = "st"
             }
@@ -16,7 +16,6 @@ public func ordinal(x: Int): String {
                 suffix = "rd"
             }
         case _ => suffix
-
     }
     return x.toString() + suffix
 }

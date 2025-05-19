@@ -17,11 +17,11 @@ public func bigCommaf(val: Decimal): String {
     var v1 = v.toFloat64().toString()
     if (v1.contains(".")) {
         while (v1.endsWith("0")) {
-            v1 = v1[..v1.size-1] // 去掉末尾的零
+            v1 = v1[..v1.size - 1] // 去掉末尾的零
         }
-		if (v1.endsWith(".")) {
-			v1 = v1[..v1.size-1] // 如果只剩小数点，去掉它
-		}
+        if (v1.endsWith(".")) {
+            v1 = v1[..v1.size - 1] // 如果只剩小数点，去掉它
+        }
     }
 
     var parts = v1.split('.')
@@ -32,7 +32,7 @@ public func bigCommaf(val: Decimal): String {
         buf.append(comma)
     }
     while (pos < parts[0].size) {
-        buf.append(parts[0][pos..pos+3])
+        buf.append(parts[0][pos..pos + 3])
         buf.append(comma)
         pos += 3
     }

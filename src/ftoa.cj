@@ -29,7 +29,6 @@ public func stripTrailingDigits(s: String, digits: Int): String {
             return s
         }
         return s[..i + digits]
-        
     }
     return s
 }

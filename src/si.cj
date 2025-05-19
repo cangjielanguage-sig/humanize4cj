@@ -4,31 +4,7 @@ import std.collection.*
 import std.math.*
 import std.regex.*
 import std.convert.*
-/*
-var siPrefixTable = map[float64]string{
-	-30: "q", // quecto
-	-27: "r", // ronto
-	-24: "y", // yocto
-	-21: "z", // zepto
-	-18: "a", // atto
-	-15: "f", // femto
-	-12: "p", // pico
-	-9:  "n", // nano
-	-6:  "µ", // micro
-	-3:  "m", // milli
-	0:   "",
-	3:   "k", // kilo
-	6:   "M", // mega
-	9:   "G", // giga
-	12:  "T", // tera
-	15:  "P", // peta
-	18:  "E", // exa
-	21:  "Z", // zetta
-	24:  "Y", // yotta
-	27:  "R", // ronna
-	30:  "Q", // quetta
-}
-*/
+
 var siPrefixTable = HashMap<Float64, String>(
     [
         (-30.0, "q"), // quecto
@@ -38,23 +14,22 @@ var siPrefixTable = HashMap<Float64, String>(
         (-18.0, "a"), // atto
         (-15.0, "f"), // femto
         (-12.0, "p"), // pico
-        (-9.0, "n"),  // nano
-        (-6.0, "u"),  // micro
-        (-3.0, "m"),  // milli
-        (0.0, ""),    //
-        (3.0, "k"),   // kilo
-        (6.0, "M"),   // mega
-        (9.0, "G"),   // giga
-        (12.0, "T"),  // tera
-        (15.0, "P"),  // peta
-        (18.0, "E"),  // exa
-        (21.0, "Z"),  // zetta
-        (24.0, "Y"),  // yotta
-        (27.0, "R"),  // ronna
-        (30.0, "Q")   // quetta
+        (-9.0, "n"), // nano
+        (-6.0, "u"), // micro
+        (-3.0, "m"), // milli
+        (0.0, ""), //
+        (3.0, "k"), // kilo
+        (6.0, "M"), // mega
+        (9.0, "G"), // giga
+        (12.0, "T"), // tera
+        (15.0, "P"), // peta
+        (18.0, "E"), // exa
+        (21.0, "Z"), // zetta
+        (24.0, "Y"), // yotta
+        (27.0, "R"), // ronna
+        (30.0, "Q") // quetta
     ]
 )
-
 var revSIPrefixTable = revfmap(siPrefixTable)
 
 // revfmap reverses the map and precomputes the power multiplier
@@ -66,19 +41,6 @@ public func revfmap(input: HashMap<Float64, String>): HashMap<String, Float64> {
     return rv
 }
 
-/*
-var riParseRegex *regexp.Regexp
-
-func init() {
-	ri := `^([\-0-9.]+)\s?([`
-	for _, v := range siPrefixTable {
-		ri += v
-	}
-	ri += `]?)(.*)`
-
-	riParseRegex = regexp.MustCompile(ri)
-}
-*/
 var riParseRegex = Regex("")
 
 public func Init() {
@@ -98,30 +60,6 @@ public func Init() {
 // See also: SI, ParseSI.
 //
 // e.g. ComputeSI(2.2345e-12) -> (2.2345, "p")
-/*
-func ComputeSI(input float64) (float64, string) {
-	if input == 0 {
-		return 0, ""
-	}
-	mag := math.Abs(input)
-	exponent := math.Floor(logn(mag, 10))
-	exponent = math.Floor(exponent/3) * 3
-
-	value := mag / math.Pow(10, exponent)
-
-	// Handle special case where value is exactly 1000.0
-	// Should return 1 M instead of 1000 k
-	if value == 1000.0 {
-		exponent += 3
-		value = mag / math.Pow(10, exponent)
-	}
-
-	value = math.Copysign(value, input)
-
-	prefix := siPrefixTable[exponent]
-	return value, prefix
-}
-*/
 public func computeSI(input: Float64): (Float64, String) {
     if (input == 0.0) {
         return (0.0, "")
@@ -179,19 +117,6 @@ let errInvalid = Exception("Invalid input")
 // See also: SI, ComputeSI.
 //
 // e.g. ParseSI("2.2345 pF") -> (2.2345e-12, "F", nil)
-/*
-func ParseSI(input string) (float64, string, error) {
-	found := riParseRegex.FindStringSubmatch(input)
-	if len(found) != 4 {
-		return 0, "", errInvalid
-	}
-	mag := revSIPrefixTable[found[2]]
-	unit := found[3]
-
-	base, err := strconv.ParseFloat(found[1], 64)
-	return base * mag, unit, err
-}
-*/
 public func parseSI(input: String): (Float64, String) {
     Init()
     try {
@@ -207,4 +132,3 @@ public func parseSI(input: String): (Float64, String) {
         throw e
     }
 }
-

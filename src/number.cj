@@ -1,4 +1,4 @@
-package humanize4cj 
+package humanize4cj
 
 import std.math.*
 import std.collection.*
@@ -17,7 +17,6 @@ var renderFloatPrecisionMultipliers = [
     100000000.0,
     1000000000.0
 ]
-
 var renderFloatPrecisionRounders = [
     0.5,
     0.05,
@@ -89,7 +88,8 @@ public func formatFloat(format: String, n: Float64): String {
             // 000,000.00
             if (formatIndx.size == 2) {
                 if ((formatIndx[1] - formatIndx[0]) != 4) {
-                    throw Exception("FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers")
+                    throw Exception(
+                        "FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers")
                 }
                 thousandStr = String(Rune((format[formatIndx[0]])))
                 formatIndx.remove(0)
@@ -148,12 +148,10 @@ public func formatFloat(format: String, n: Float64): String {
     }
 
     return signStr + intStr + decimalStr + fracStr
-
 }
-
 
 // FormatInteger produces a formatted number as string.
 // See FormatFloat.
 public func formatInteger(format: String, n: Int): String {
-	return formatFloat(format, Float64(n))
+    return formatFloat(format, Float64(n))
 }

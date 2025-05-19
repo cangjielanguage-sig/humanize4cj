@@ -3,11 +3,12 @@ package humanize4cj
 import std.math.numeric.*
 import std.collection.*
 import std.unicode.*
+import std.format.*
 
-var bigIECExp = BigInt(1024)
+var bigIECExp = Decimal(1024)
 
 // BigByte is one byte in bit.Ints
-var BigByte = BigInt(1)
+var BigByte = Decimal(1)
 // BigKiByte is 1,024 bytes in bit.Ints
 var BigKiByte = BigByte * bigIECExp
 // BigMiByte is 1,024 k bytes in bit.Ints
@@ -28,31 +29,31 @@ var BigYiByte = BigZiByte * bigIECExp
 var BigRiByte = BigYiByte * bigIECExp
 // BigQiByte is 1,024 r bytes in bit.Ints
 var BigQiByte = BigRiByte * bigIECExp
+var bigSIExp = Decimal(1000)
 
-// BigByte is one SI byte in big.Ints
-var BigByteSI = BigInt(1)
-// BigKByte is 1,000 SI bytes in big.Ints
-var BigKByte = BigByteSI * bigIECExp
-// BigMByte is 1,000 SI k bytes in big.Ints
-var BigMByte = BigKByte * bigIECExp
-// BigGByte is 1,000 SI m bytes in big.Ints
-var BigGByte = BigMByte * bigIECExp
-// BigTByte is 1,000 SI g bytes in big.Ints
-var BigTByte = BigGByte * bigIECExp
-// BigPByte is 1,000 SI t bytes in big.Ints
-var BigPByte = BigTByte * bigIECExp
-// BigEByte is 1,000 SI p bytes in big.Ints
-var BigEByte = BigPByte * bigIECExp
-// BigZByte is 1,000 SI e bytes in big.Ints
-var BigZByte = BigEByte * bigIECExp
-// BigYByte is 1,000 SI z bytes in big.Ints
-var BigYByte = BigZByte * bigIECExp
-// BigRByte is 1,000 SI y bytes in big.Ints
-var BigRByte = BigYByte * bigIECExp
-// BigQByteSI is 1,000 SI r bytes in big.Ints
-var BigQByte = BigRByte * bigIECExp
-
-var bigBytesSizeTable = HashMap<String, BigInt>(
+// BigSIByte is one SI byte in bit.Ints
+var BigSIByte = Decimal(1)
+// BigKByte is 1,000 SI bytes in bit.Ints
+var BigKByte = BigSIByte * bigSIExp
+// BigMByte is 1,000 SI k bytes in bit.Ints
+var BigMByte = BigKByte * bigSIExp
+// BigGByte is 1,000 SI m bytes in bit.Ints
+var BigGByte = BigMByte * bigSIExp
+// BigTByte is 1,000 SI g bytes in bit.Ints
+var BigTByte = BigGByte * bigSIExp
+// BigPByte is 1,000 SI t bytes in bit.Ints
+var BigPByte = BigTByte * bigSIExp
+// BigEByte is 1,000 SI p bytes in bit.Ints
+var BigEByte = BigPByte * bigSIExp
+// BigZByte is 1,000 SI e bytes in bit.Ints
+var BigZByte = BigEByte * bigSIExp
+// BigYByte is 1,000 SI z bytes in bit.Ints
+var BigYByte = BigZByte * bigSIExp
+// BigRByte is 1,000 SI y bytes in bit.Ints
+var BigRByte = BigYByte * bigSIExp
+// BigQByte is 1,000 SI r bytes in bit.Ints
+var BigQByte = BigRByte * bigSIExp
+var bigBytesSizeTable = HashMap<String, Decimal>(
     [
         ("b", BigByte),
         ("kib", BigKiByte),
@@ -99,22 +100,21 @@ var bigBytesSizeTable = HashMap<String, BigInt>(
         ("qi", BigQiByte)
     ]
 )
+var ten = Decimal(10)
 
-var ten = BigInt(10)
-
-public func humanateBigBytes(s: BigInt, base: BigInt, sizes: Array<String>): String {
+public func humanateBigBytes(s: Decimal, base: Decimal, sizes: Array<String>): String {
     if (s < ten) {
         return "${s} B"
     }
     var c = s
     var (val, mag) = oomm(c, base, sizes.size - 1)
     var suffix = sizes[mag]
-    var f = "%.0f %s"
+    var f = val.format(".0").toString()
     if (val < 10.0) {
-        f = "%.1f %s"
+        f = val.format(".1").toString()
     }
 
-    return "${val} ${suffix}"
+    return "${f} ${suffix}"
 }
 
 // BigBytes produces a human readable representation of an SI size.
@@ -122,11 +122,9 @@ public func humanateBigBytes(s: BigInt, base: BigInt, sizes: Array<String>): Str
 // See also: ParseBigBytes.
 //
 // BigBytes(82854982) -> 83 MB
-public func bigBytes(s: BigInt): String {
-    let sizes = [
-        "B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB", "RB", "QB"
-    ]
-    return humanateBigBytes(s, bigIECExp, sizes)
+public func bigBytes(s: Decimal): String {
+    let sizes = ["B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB", "RB", "QB"]
+    return humanateBigBytes(s, bigSIExp, sizes)
 }
 
 // BigIBytes produces a human readable representation of an IEC size.
@@ -134,11 +132,9 @@ public func bigBytes(s: BigInt): String {
 // See also: ParseBigBytes.
 //
 // BigIBytes(82854982) -> 79 MiB
-public func bigIBytes(s: BigInt): String {
-    let sizes = [
-        "B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB", "RiB", "QiB"
-    ]
-    return humanateBigBytes(s, BigKiByte, sizes)
+public func bigIBytes(s: Decimal): String {
+    let sizes = ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB", "RiB", "QiB"]
+    return humanateBigBytes(s, bigIECExp, sizes)
 }
 
 // ParseBigBytes parses a string representation of bytes into the number
@@ -167,9 +163,9 @@ public func parseBigBytes(s: String): BigInt {
         num = num.replace(",", "")
     }
 
-    var val = BigInt()
+    var val = Decimal(0)
     try {
-        val = BigInt(num)
+        val = Decimal(num)
     } catch (e: Exception) {
         throw e
     }
@@ -178,8 +174,7 @@ public func parseBigBytes(s: String): BigInt {
     extra = extra.trim().toLower()
     if (let Some(m) <- bigBytesSizeTable.get(extra)) {
         val = val * m
-        var rv = BigInt()
-        return rv
+        return val.toBigInt()
     }
     throw Exception("unhandled size name: ${extra}")
 }

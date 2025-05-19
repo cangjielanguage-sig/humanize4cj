@@ -27,7 +27,7 @@ public class testList {
 public func validate(t: testList) {
     for (test in t.tests) {
         if (test.got != test.exp) {
-           @Expect(test.got, test.exp)
+            @Expect(test.got, test.exp)
         }
     }
 }
