@@ -17,10 +17,10 @@ public func bigCommaf(val: Decimal): String {
     var v1 = v.toFloat64().toString()
     if (v1.contains(".")) {
         while (v1.endsWith("0")) {
-            v1 = v1[..v1.size - 1] // 去掉末尾的零
+            v1 = v1[..v1.size - 1] 
         }
         if (v1.endsWith(".")) {
-            v1 = v1[..v1.size - 1] // 如果只剩小数点，去掉它
+            v1 = v1[..v1.size - 1]
         }
     }
 
