@@ -54,15 +54,8 @@ public func commaf(val: Float64): String {
 
     var comma = ','
 
-    var v1 = v.format("")
-    if (v1.contains(".")) {
-        while (v1.endsWith("0")) {
-            v1 = v1[..v1.size - 1] // 去掉末尾的零
-        }
-        if (v1.endsWith(".")) {
-            v1 = v1[..v1.size - 1] // 如果只剩小数点，去掉它
-        }
-    }
+    var v1 = "${v}"
+    v1 = trimTrailingZeros(v1)
 
     var parts = v1.split('.')
     var pos = 0
@@ -97,7 +90,7 @@ public func commafWithDigits(f: Float64, decimals: Int): String {
 
 // BigComma produces a string form of the given big.Int in base 10
 // with commas after every three orders of magnitude.
-public func bigComma(bi: Decimal): String {
+public func bigComma(bi: BigInt): String {
     var b = bi
     var sign = ""
     if (b.sign < 0) {
@@ -105,25 +98,27 @@ public func bigComma(bi: Decimal): String {
         b = -b
     }
 
-    var athousand = Decimal(1000)
+    var athousand = BigInt(1000)
     var c = b
     var (_, m) = oom(c, athousand)
-    var parts = Array<String>(["", "", "", "", "", "", ""])
+    //parts := make([]string, m+1)
+    var parts = ArrayList<String>()
+    for (i in 0..m + 1) {
+        parts.append("")
+    }
     var j = parts.size - 1
 
-    var mod = Decimal(0)
+    var mod = BigInt(0)
     while (b >= athousand) {
-        let tmp: BigInt
-        (tmp, mod) = b.divAndRem(athousand)
-        b = Decimal(tmp)
+        (b, mod) = b.divAndMod(athousand)
         parts[j] = mod.toString()
         match (parts[j].size) {
             case 2 => parts[j] = "0" + parts[j]
             case 1 => parts[j] = "00" + parts[j]
-            case _ => continue
+            case _ => parts[j]
         }
         j--
     }
     parts[j] = b.toString()
-    return sign + String.join(parts[j..], delimiter: ",")
+    return sign + String.join(parts[j..].toArray(), delimiter: ",")
 }

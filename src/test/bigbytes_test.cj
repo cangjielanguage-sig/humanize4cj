@@ -9,7 +9,7 @@ import std.format.*
 
 @Test
 public func bigByteParsingTest() {
-    let testCases = ArrayList<(String, BigInt)>(
+    let testCases = Array<(String, BigInt)>(
         [
             ("42", BigInt(42)),
             ("42MB", BigInt(42000000)),
@@ -71,7 +71,7 @@ public func bibyte(input: UInt64): String {
 
 @Test
 public func bigBytesTest() {
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("bytes(0)", bbyte(0), "0 B"),
             ("bytes(1)", bbyte(1), "1 B"),
@@ -112,10 +112,7 @@ public func bigBytesTest() {
             ("bytes(5.5GiB)", bibyte(UInt64(5.5 * Float64(GiByte))), "5.5 GiB"),
             ("bytes(5.5GB)", bbyte(UInt64(5.5 * Float64(GByte))), "5.5 GB")
         ]
-    )
-    for ((name, got, exp) in testList) {
-        @Expect(got, exp)
-    }
+    ).validate()
 }
 
 @Test

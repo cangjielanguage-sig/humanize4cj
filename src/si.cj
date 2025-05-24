@@ -5,7 +5,7 @@ import std.math.*
 import std.regex.*
 import std.convert.*
 
-var siPrefixTable = HashMap<Float64, String>(
+let siPrefixTable = HashMap<Float64, String>(
     [
         (-30.0, "q"), // quecto
         (-27.0, "r"), // ronto
@@ -15,7 +15,7 @@ var siPrefixTable = HashMap<Float64, String>(
         (-15.0, "f"), // femto
         (-12.0, "p"), // pico
         (-9.0, "n"), // nano
-        (-6.0, "u"), // micro
+        (-6.0, "μ"), // micro
         (-3.0, "m"), // milli
         (0.0, ""), //
         (3.0, "k"), // kilo
@@ -30,7 +30,7 @@ var siPrefixTable = HashMap<Float64, String>(
         (30.0, "Q") // quetta
     ]
 )
-var revSIPrefixTable = revfmap(siPrefixTable)
+let revSIPrefixTable = revfmap(siPrefixTable)
 
 // revfmap reverses the map and precomputes the power multiplier
 public func revfmap(input: HashMap<Float64, String>): HashMap<String, Float64> {
@@ -64,7 +64,7 @@ public func computeSI(input: Float64): (Float64, String) {
     if (input == 0.0) {
         return (0.0, "")
     }
-    var mag = abs(input)
+    let mag = abs(input)
     var exponent = floor(log10(mag))
     exponent = floor(exponent / 3.0) * 3.0
 
@@ -83,7 +83,7 @@ public func computeSI(input: Float64): (Float64, String) {
         value = -abs(value)
     }
 
-    var prefix = siPrefixTable[exponent]
+    let prefix = siPrefixTable[exponent]
     return (value, prefix)
 }
 
@@ -96,7 +96,7 @@ public func computeSI(input: Float64): (Float64, String) {
 // e.g. SI(1000000, "B") -> 1 MB
 // e.g. SI(2.2345e-12, "F") -> 2.2345 pF
 public func si(input: Float64, unit: String): String {
-    var (value, prefix) = computeSI(input)
+    let (value, prefix) = computeSI(input)
     return ftoa(value) + " " + prefix + unit
 }
 
@@ -106,7 +106,7 @@ public func si(input: Float64, unit: String): String {
 // e.g. SIWithDigits(1000000, 0, "B") -> 1 MB
 // e.g. SIWithDigits(2.2345e-12, 2, "F") -> 2.23 pF
 public func siWithDigits(input: Float64, decimals: Int, unit: String): String {
-    var (value, prefix) = computeSI(input)
+    let (value, prefix) = computeSI(input)
     return ftoaWithDigits(value, decimals) + " " + prefix + unit
 }
 
@@ -120,13 +120,17 @@ let errInvalid = Exception("Invalid input")
 public func parseSI(input: String): (Float64, String) {
     Init()
     try {
-        var found = riParseRegex.matcher(input).find().getOrThrow()
+        let found = riParseRegex.matcher(input).find().getOrThrow()
         if (found.groupNumber() != 3) {
             throw errInvalid
         }
-        var mag = revSIPrefixTable[found.matchStr(2)]
-        var unit = found.matchStr(3)
-        var base = Float64.parse(found.matchStr(1))
+        let tmp = input.toRuneArray()
+        let unit = tmp[found.matchPosition(3).start].toString()
+        let base = Float64.parse(found.matchStr(1))
+        if (found.matchPosition(2).start == found.matchPosition(2).end) {
+            return (base, unit)
+        }
+        let mag = revSIPrefixTable[tmp[found.matchPosition(2).start].toString()]
         return (base * mag, unit)
     } catch (e: Exception) {
         throw e

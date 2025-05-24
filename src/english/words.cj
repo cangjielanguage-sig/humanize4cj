@@ -12,15 +12,10 @@ var specialPlurals = HashMap<String, String>(
         ("vertex", "vertices")
     ]
 )
-
-var sibilantEndings = ArrayList<String>(["s","sh","tch","x"])
-
+var sibilantEndings = ArrayList<String>(["s", "sh", "tch", "x"])
 var isVowel = HashMap<Byte, Bool>(
-    [
-        (65, true), (69, true), (73, true), (79, true), (85, true),
-        (97, true), (101, true), (105, true), (111, true), (117, true)
-    ]
-)
+    [(65, true), (69, true), (73, true), (79, true), (85, true), (97, true), (101, true), (105, true), (111, true),
+        (117, true)])
 
 // PluralWord builds the plural form of an English word.
 // The simple English rules of regular pluralization will be used
@@ -48,14 +43,14 @@ public func pluralWord(quantity: Int, singular: String, plural: String): String 
             return singular + "es"
         }
     }
-    
+
     let l = singular.size
-    if (l >= 2 && Rune(singular[l-1]) == r'o' && isVowel.get(singular[l-2]).isNone()) {
+    if (l >= 2 && Rune(singular[l - 1]) == r'o' && isVowel.get(singular[l - 2]).isNone()) {
         return singular + "es"
     }
-    
-    if (l >= 2 && Rune(singular[l-1]) == r'y' && isVowel.get(singular[l-2]).isNone()) {
-        return singular[0..l-1] + "ies"
+
+    if (l >= 2 && Rune(singular[l - 1]) == r'y' && isVowel.get(singular[l - 2]).isNone()) {
+        return singular[0..l - 1] + "ies"
     }
 
     return singular + "s"
@@ -76,15 +71,16 @@ public func wordSeries(words: Array<String>, conjunction: String): String {
     match (l) {
         case 0 => return ""
         case 1 => return words[0]
-        case _ => var tmp = ""
-                  let lastWord = words[l-1]
-                  for (i in 0..l-1) {
-                        tmp += words[i]
-                        if (i != l-2) {
-                            tmp += ", "
-                        }
-                  }
-                  return tmp + " " + conjunction + " " + lastWord
+        case _ =>
+            var tmp = ""
+            let lastWord = words[l - 1]
+            for (i in 0..l - 1) {
+                tmp += words[i]
+                if (i != l - 2) {
+                    tmp += ", "
+                }
+            }
+            return tmp + " " + conjunction + " " + lastWord
     }
 }
 
@@ -98,14 +94,15 @@ public func oxfordWordSeriesTest(words: Array<String>, conjunction: String): Str
         case 0 => return ""
         case 1 => return words[0]
         case 2 => return words[0] + " " + conjunction + " " + words[1]
-        case _ => var tmp = ""
-                  let lastWord = words[l-1]
-                  for (i in 0..l-1) {
-                        tmp += words[i]
-                        if (i != l-2) {
-                            tmp += ", "
-                        }
-                  }
-                  return tmp + ", " + conjunction + " " + lastWord
+        case _ =>
+            var tmp = ""
+            let lastWord = words[l - 1]
+            for (i in 0..l - 1) {
+                tmp += words[i]
+                if (i != l - 2) {
+                    tmp += ", "
+                }
+            }
+            return tmp + ", " + conjunction + " " + lastWord
     }
 }

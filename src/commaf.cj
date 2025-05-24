@@ -1,7 +1,25 @@
 package humanize4cj
 
 import std.math.numeric.*
+import std.format.*
 
+public func trimTrailingZeros(s: String): String {
+    if (s.indexOf('.') == None) {
+        return s
+    }
+    var offset = s.size - 1
+    while (offset > 0) {
+        if (Rune(s[offset]) == r'.') {
+            offset--
+            break
+        }
+        if (Rune(s[offset]) != r'0') {
+            break
+        }
+        offset--
+    }
+    return s[..offset + 1]
+}
 // BigCommaf produces a string form of the given big.Float in base 10
 // with commas after every three orders of magnitude.
 public func bigCommaf(val: Decimal): String {
@@ -14,15 +32,8 @@ public func bigCommaf(val: Decimal): String {
 
     var comma = ','
 
-    var v1 = v.toFloat64().toString()
-    if (v1.contains(".")) {
-        while (v1.endsWith("0")) {
-            v1 = v1[..v1.size - 1] 
-        }
-        if (v1.endsWith(".")) {
-            v1 = v1[..v1.size - 1] 
-        }
-    }
+    var v1 = v.toString()
+    v1 = trimTrailingZeros(v1)
 
     var parts = v1.split('.')
     var pos = 0

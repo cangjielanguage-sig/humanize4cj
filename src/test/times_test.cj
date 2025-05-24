@@ -10,7 +10,7 @@ import std.math.*
 @Test
 public func testTime() {
     let now = DateTime.now(timeZone: TimeZone.Local)
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("now", time(now), "now"),
             ("1 second ago", time(now - Duration.second), "1 second ago"),
@@ -38,15 +38,12 @@ public func testTime() {
             ("3 years ago", time(now - 3 * Year), "3 years ago"),
             ("long time", time(now - LongTime), "a long while ago")
         ]
-    )
-    for ((name, got, exp) in testList) {
-        @Expect(got, exp)
-    }
+    ).validate()
 }
 
 @Test
 public func testReltimeOffbyone() {
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("1w-1", relTime(DateTime.UnixEpoch,
                     DateTime.ofEpoch(second: 7 * 24 * 60 * 60, nanosecond: 0).addNanoseconds(-1), "ago", ""),
@@ -63,10 +60,7 @@ public func testReltimeOffbyone() {
             ("2w+1", relTime(DateTime.UnixEpoch, DateTime.ofEpoch(second: 14 * 24 * 60 * 60, nanosecond: 1), "ago", ""),
                 "2 weeks ago")
         ]
-    )
-    for ((name, got, exp) in testList) {
-        @Expect(got, exp)
-    }
+    ).validate()
 }
 
 @Test
@@ -74,7 +68,7 @@ public func testFuture() {
     // Add a little time so that these things properly line up in
     // the future.
     let now = DateTime.now(timeZone: TimeZone.Local).addNanoseconds(250_000_000)
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("now", time(now), "now"),
             ("1 second from now", time(now + Duration.second), "1 second from now"),
@@ -95,10 +89,7 @@ public func testFuture() {
             ("2 years from now", time(now + 2 * Year), "2 years from now"),
             ("a while from now", time(now + LongTime), "a long while from now")
         ]
-    )
-    for ((name, got, exp) in testList) {
-        @Expect(got, exp)
-    }
+    ).validate()
 }
 
 @Test
@@ -119,7 +110,7 @@ public func testCustomRelTime() {
         ]
     )
     let customRelTime = {then: DateTime => customRelTime(then, DateTime.now(), "ago", "from now", magnitudes)}
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("now", customRelTime(now), "now"),
             ("1 second from now", customRelTime(now + Duration.second), "1 second from now"),
@@ -141,8 +132,5 @@ public func testCustomRelTime() {
             ("2 years from now", customRelTime(now + 2 * Year), "24 months from now"),
             ("a while from now", customRelTime(now + LongTime), "444 months from now")
         ]
-    )
-    for ((name, got, exp) in testList) {
-        @Expect(got, exp)
-    }
+    ).validate()
 }

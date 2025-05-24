@@ -6,120 +6,64 @@ import std.unittest.testmacro.*
 
 @Test
 public func ftoaTest() {
-    var testList = [
-        ("200", ftoa(200.0), "200"),
-        ("20", ftoa(20.0), "20"),
-        ("2", ftoa(2.0), "2"),
-        ("2.2", ftoa(2.2), "2.2"),
-        ("2.02", ftoa(2.02), "2.02"),
-        ("200.02", ftoa(200.02), "200.02")
-    ]
-
-    for ((name, result, expected) in testList) {
-        @Expect(result, expected)
-    }
+    let t = testList(
+        [
+            ("200", ftoa(200.0), "200"),
+            ("20", ftoa(20.0), "20"),
+            ("2", ftoa(2.0), "2"),
+            ("2.2", ftoa(2.2), "2.2"),
+            ("2.02", ftoa(2.02), "2.02"),
+            ("200.02", ftoa(200.02), "200.02")
+        ]
+    ).validate()
 }
 
 @Test
 public func ftoaWithDigitsTest() {
-    var testList = [
-        ("1.23, 0", ftoaWithDigits(1.23, 0), "1"),
-        ("20, 0", ftoaWithDigits(20.0, 0), "20"),
-        ("1.23, 1", ftoaWithDigits(1.23, 1), "1.2"),
-        ("1.23, 2", ftoaWithDigits(1.23, 2), "1.23"),
-        ("1.23, 3", ftoaWithDigits(1.23, 3), "1.23")
+    let te = testList(
+        [
+            ("1.23, 0", ftoaWithDigits(1.23, 0), "1"),
+            ("20, 0", ftoaWithDigits(20.0, 0), "20"),
+            ("1.23, 1", ftoaWithDigits(1.23, 1), "1.2"),
+            ("1.23, 2", ftoaWithDigits(1.23, 2), "1.23"),
+            ("1.23, 3", ftoaWithDigits(1.23, 3), "1.23")
+        ]
+    ).validate()
+}
+
+@Test
+public func stripTrailingDigitsTest() {
+    let tests = [
+        ("no decimal point", "12345", 2, "12345"),
+        ("decimal point no removal", "123.456", 0, "123.456"),
+        ("decimal point partial removal", "123.456", 2, "123.45"),
+        ("decimal point full removal", "123.456", 3, "123.456"),
+        ("decimal point extra digits", "123.456", 10, "123.456"),
+        // 边界测试用例
+        ("empty string", "", 3, ""),
+        ("only decimal point", ".", 1, "."),
+        ("no fractional part", "123.", 2, "123."),
+        ("no integer part", ".456", 1, ".4"),
+        ("zero digits", "123.456", 0, "123.456"),
+        ("negative digits", "123.456", -1, "123.456")
     ]
+    for ((name, s, digits, expected) in tests) {
+        let stripped = stripTrailingDigits(s, digits)
 
-    for ((name, result, expected) in testList) {
-        @Expect(result, expected)
+        // 保持完全相同的验证逻辑
+        if (!s.startsWith(stripped)) {
+            throw Exception("stripped result ${stripped} is not a prefix of original ${s}")
+        }
+        if (s.indexOf('.') != None) {
+            let a = s.split('.')
+            let b = stripped.split('.')
+            if (a[0] != b[0]) {
+                throw Exception("integer part changed from ${a[0]} to ${b[0]}")
+            }
+        } else {
+            if (stripped != s) {
+                throw Exception("string without decimal changed from ${s} to ${stripped}")
+            }
+        }
     }
-}
-
-/*
-func TestStripTrailingDigits(t *testing.T) {
-	err := quick.Check(func(s string, digits int) bool {
-		stripped := stripTrailingDigits(s, digits)
-
-		// A stripped string will always be a prefix of its original string
-		if !strings.HasPrefix(s, stripped) {
-			return false
-		}
-
-		if strings.ContainsRune(s, '.') {
-			// If there is a dot, the part on the left of the dot will never change
-			a := strings.Split(s, ".")
-			b := strings.Split(stripped, ".")
-			if a[0] != b[0] {
-				return false
-			}
-		} else {
-			// If there's no dot in the input, the output will always be the same as the input.
-			if stripped != s {
-				return false
-			}
-		}
-
-		return true
-	}, &quick.Config{
-		MaxCount: 10000,
-		Values: func(v []reflect.Value, r *rand.Rand) {
-			rdigs := func(n int) string {
-				digs := []rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
-				var rv []rune
-				for i := 0; i < n; i++ {
-					rv = append(rv, digs[r.Intn(len(digs))])
-				}
-				return string(rv)
-			}
-
-			ls := r.Intn(20)
-			rs := r.Intn(20)
-			jc := "."
-			if rs == 0 {
-				jc = ""
-			}
-			s := rdigs(ls) + jc + rdigs(rs)
-			digits := r.Intn(len(s) + 1)
-
-			v[0] = reflect.ValueOf(s)
-			v[1] = reflect.ValueOf(digits)
-		},
-	})
-
-	if err != nil {
-		t.Error(err)
-	}
-}
-*/
-//TODO
-@Test[s in random(), digits in random()]
-public func stripTrailingDigitsTest(s: String, digits: Int) {
-	func tmp(s: String, digits: Int) {
-		var stripped = stripTrailingDigits(s, digits)
-
-		// A stripped string will always be a prefix of its original string
-		if (!s.startsWith(stripped)) {
-			return false
-		}
-
-		if (s.contains(".")) {
-			// If there is a dot, the part on the left of the dot will never change
-			var a = s.split(".")
-			var b = stripped.split(".")
-			if (a[0] != b[0]) {
-				return false
-			}
-		} else {
-			// If there's no dot in the input, the output will always be the same as the input.
-			if (stripped != s) {
-				return false
-			}
-		}
-		return true
-	}
-	/*
-		for (i in 0..10000) {
-		@Expect(tmp(s, digits), true)
-	}
-	*/
 }

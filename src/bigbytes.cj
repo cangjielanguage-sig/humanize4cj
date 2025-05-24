@@ -5,55 +5,55 @@ import std.collection.*
 import std.unicode.*
 import std.format.*
 
-var bigIECExp = Decimal(1024)
+let bigIECExp = Decimal(1024)
 
 // BigByte is one byte in bit.Ints
-var BigByte = Decimal(1)
+let BigByte = Decimal(1)
 // BigKiByte is 1,024 bytes in bit.Ints
-var BigKiByte = BigByte * bigIECExp
+let BigKiByte = BigByte * bigIECExp
 // BigMiByte is 1,024 k bytes in bit.Ints
-var BigMiByte = BigKiByte * bigIECExp
+let BigMiByte = BigKiByte * bigIECExp
 // BigGiByte is 1,024 m bytes in bit.Ints
-var BigGiByte = BigMiByte * bigIECExp
+let BigGiByte = BigMiByte * bigIECExp
 // BigTiByte is 1,024 g bytes in bit.Ints
-var BigTiByte = BigGiByte * bigIECExp
+let BigTiByte = BigGiByte * bigIECExp
 // BigPiByte is 1,024 t bytes in bit.Ints
-var BigPiByte = BigTiByte * bigIECExp
+let BigPiByte = BigTiByte * bigIECExp
 // BigEiByte is 1,024 p bytes in bit.Ints
-var BigEiByte = BigPiByte * bigIECExp
+let BigEiByte = BigPiByte * bigIECExp
 // BigZiByte is 1,024 e bytes in bit.Ints
-var BigZiByte = BigEiByte * bigIECExp
+let BigZiByte = BigEiByte * bigIECExp
 // BigYiByte is 1,024 z bytes in bit.Ints
-var BigYiByte = BigZiByte * bigIECExp
+let BigYiByte = BigZiByte * bigIECExp
 // BigRiByte is 1,024 y bytes in bit.Ints
-var BigRiByte = BigYiByte * bigIECExp
+let BigRiByte = BigYiByte * bigIECExp
 // BigQiByte is 1,024 r bytes in bit.Ints
-var BigQiByte = BigRiByte * bigIECExp
-var bigSIExp = Decimal(1000)
+let BigQiByte = BigRiByte * bigIECExp
+let bigSIExp = Decimal(1000)
 
 // BigSIByte is one SI byte in bit.Ints
-var BigSIByte = Decimal(1)
+let BigSIByte = Decimal(1)
 // BigKByte is 1,000 SI bytes in bit.Ints
-var BigKByte = BigSIByte * bigSIExp
+let BigKByte = BigSIByte * bigSIExp
 // BigMByte is 1,000 SI k bytes in bit.Ints
-var BigMByte = BigKByte * bigSIExp
+let BigMByte = BigKByte * bigSIExp
 // BigGByte is 1,000 SI m bytes in bit.Ints
-var BigGByte = BigMByte * bigSIExp
+let BigGByte = BigMByte * bigSIExp
 // BigTByte is 1,000 SI g bytes in bit.Ints
-var BigTByte = BigGByte * bigSIExp
+let BigTByte = BigGByte * bigSIExp
 // BigPByte is 1,000 SI t bytes in bit.Ints
-var BigPByte = BigTByte * bigSIExp
+let BigPByte = BigTByte * bigSIExp
 // BigEByte is 1,000 SI p bytes in bit.Ints
-var BigEByte = BigPByte * bigSIExp
+let BigEByte = BigPByte * bigSIExp
 // BigZByte is 1,000 SI e bytes in bit.Ints
-var BigZByte = BigEByte * bigSIExp
+let BigZByte = BigEByte * bigSIExp
 // BigYByte is 1,000 SI z bytes in bit.Ints
-var BigYByte = BigZByte * bigSIExp
+let BigYByte = BigZByte * bigSIExp
 // BigRByte is 1,000 SI y bytes in bit.Ints
-var BigRByte = BigYByte * bigSIExp
+let BigRByte = BigYByte * bigSIExp
 // BigQByte is 1,000 SI r bytes in bit.Ints
-var BigQByte = BigRByte * bigSIExp
-var bigBytesSizeTable = HashMap<String, Decimal>(
+let BigQByte = BigRByte * bigSIExp
+let bigBytesSizeTable = HashMap<String, Decimal>(
     [
         ("b", BigByte),
         ("kib", BigKiByte),
@@ -100,9 +100,9 @@ var bigBytesSizeTable = HashMap<String, Decimal>(
         ("qi", BigQiByte)
     ]
 )
-var ten = Decimal(10)
+let ten = Decimal(10)
 
-public func humanateBigBytes(s: Decimal, base: Decimal, sizes: Array<String>): String {
+private func humanateBigBytes(s: Decimal, base: Decimal, sizes: Array<String>): String {
     if (s < ten) {
         return "${s} B"
     }

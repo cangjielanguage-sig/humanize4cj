@@ -114,7 +114,7 @@ public func customRelTime(a: DateTime, b: DateTime, albl: String, blbl: String, 
     if (n >= magnitudes.size) {
         n = magnitudes.size - 1
     }
-    var mag = magnitudes[n]
+    let mag = magnitudes[n]
     var args = mag.Format
     var escaped = false
     for (c in mag.Format) {

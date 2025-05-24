@@ -6,6 +6,7 @@ import std.unittest.testmacro.*
 import std.collection.*
 import std.math.*
 import encoding.json.*
+import std.convert.*
 
 class TestStruct {
     let name: String
@@ -37,8 +38,7 @@ public func floatFormatTest() {
             TestStruct("#,###.####", "#,###.####", 12345.6789, "12,345.6789"),
             TestStruct("#.###,######", "#.###,######", 12345.6789, "12.345,678900"),
             TestStruct("bug46", "#,###.##", 52746220055.92342, "52,746,220,055.92"),
-            //TODO:
-            TestStruct("# ###,##", "# ###,##", 12345.6789, "12 345,68"),
+            TestStruct("#\u{202f}###,##", "#\u{202f}###,##", 12345.6789, "12 345,68"),
 
             // special cases
             TestStruct("NaN", "#", Float64.NaN, "NaN"),

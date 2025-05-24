@@ -66,7 +66,7 @@ public func byteErrorsTest() {
 
 @Test
 public func bytesTest() {
-    let testList = ArrayList<(String, String, String)>(
+    let t = testList(
         [
             ("bytes(0)", bytes(0), "0 B"),
             ("bytes(1)", bytes(1), "1 B"),
@@ -109,9 +109,5 @@ public func bytesTest() {
             ("bytes(5.5GiB)", iBytes(UInt64(5.5 * Float64(GiByte))), "5.5 GiB"),
             ("bytes(5.5GB)", bytes(UInt64(5.5 * Float64(GByte))), "5.5 GB")
         ]
-    )
-
-    for ((name, input, exp) in testList) {
-        @Expect(input, exp)
-    }
+    ).validate()
 }

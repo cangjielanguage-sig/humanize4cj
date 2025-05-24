@@ -5,29 +5,20 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
 
-public class testStruct {
-    let name: String
-    let got: String
-    let exp: String
+/*
+type testList []struct {
+name, got, exp string
+}*/
+public struct testList {
+    let list: Array<(String, String, String)>
 
-    init(name: String, got: String, exp: String) {
-        this.name = name
-        this.got = got
-        this.exp = exp
+    public init(list: Array<(String, String, String)>) {
+        this.list = list
     }
-}
 
-public class testList {
-    let tests: ArrayList<testStruct>
-    init() {
-        this.tests = ArrayList<testStruct>()
-    }
-}
-
-public func validate(t: testList) {
-    for (test in t.tests) {
-        if (test.got != test.exp) {
-            @Expect(test.got, test.exp)
+    public func validate() {
+        for (test in list) {
+            @Expect(test[1], test[2])
         }
     }
 }

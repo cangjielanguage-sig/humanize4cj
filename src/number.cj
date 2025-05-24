@@ -30,7 +30,8 @@ var renderFloatPrecisionRounders = [
     0.0000000005
 ]
 
-public func formatFloat(format: String, n: Float64): String {
+public func formatFloat(formatStr: String, n: Float64): String {
+    var format = formatStr.toRuneArray()
     if (n.isNaN()) {
         return "NaN"
     }
@@ -58,7 +59,7 @@ public func formatFloat(format: String, n: Float64): String {
         // collect indices of meaningful formatting directives
         var formatIndx = ArrayList<Int>()
         for ((i, char) in enumerate(format)) {
-            if (Rune(char) != r'#' && Rune(char) != r'0') {
+            if (char != r'#' && char != r'0') {
                 formatIndx.append(i)
             }
         }
@@ -73,7 +74,7 @@ public func formatFloat(format: String, n: Float64): String {
             //        +0000.00
             //        +0000
             if (formatIndx[0] == 0) {
-                if (Rune(format[formatIndx[0]]) != r'+') {
+                if (format[formatIndx[0]] != r'+') {
                     throw Exception("FormatFloat(): invalid positive sign directive")
                 }
                 positiveStr = "+"
@@ -91,7 +92,7 @@ public func formatFloat(format: String, n: Float64): String {
                     throw Exception(
                         "FormatFloat(): thousands separator directive must be followed by 3 digit-specifiers")
                 }
-                thousandStr = String(Rune((format[formatIndx[0]])))
+                thousandStr = String(format[formatIndx[0]])
                 formatIndx.remove(0)
             }
 
@@ -102,7 +103,7 @@ public func formatFloat(format: String, n: Float64): String {
             // 0.00
             // 000,0000
             if (formatIndx.size == 1) {
-                decimalStr = String(Rune((format[formatIndx[0]])))
+                decimalStr = String((format[formatIndx[0]]))
                 precision = format.size - formatIndx[0] - 1
             }
         }
