@@ -71,7 +71,7 @@ public func bibyte(input: UInt64): String {
 
 @Test
 public func bigBytesTest() {
-    let t = testList(
+    testList(
         [
             ("bytes(0)", bbyte(0), "0 B"),
             ("bytes(1)", bbyte(1), "1 B"),

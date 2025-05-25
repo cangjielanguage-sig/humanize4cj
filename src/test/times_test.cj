@@ -10,7 +10,7 @@ import std.math.*
 @Test
 public func testTime() {
     let now = DateTime.now(timeZone: TimeZone.Local)
-    let t = testList(
+    testList(
         [
             ("now", time(now), "now"),
             ("1 second ago", time(now - Duration.second), "1 second ago"),
@@ -43,7 +43,7 @@ public func testTime() {
 
 @Test
 public func testReltimeOffbyone() {
-    let t = testList(
+    testList(
         [
             ("1w-1", relTime(DateTime.UnixEpoch,
                     DateTime.ofEpoch(second: 7 * 24 * 60 * 60, nanosecond: 0).addNanoseconds(-1), "ago", ""),
@@ -68,7 +68,7 @@ public func testFuture() {
     // Add a little time so that these things properly line up in
     // the future.
     let now = DateTime.now(timeZone: TimeZone.Local).addNanoseconds(250_000_000)
-    let t = testList(
+    testList(
         [
             ("now", time(now), "now"),
             ("1 second from now", time(now + Duration.second), "1 second from now"),
@@ -110,7 +110,7 @@ public func testCustomRelTime() {
         ]
     )
     let customRelTime = {then: DateTime => customRelTime(then, DateTime.now(), "ago", "from now", magnitudes)}
-    let t = testList(
+    testList(
         [
             ("now", customRelTime(now), "now"),
             ("1 second from now", customRelTime(now + Duration.second), "1 second from now"),

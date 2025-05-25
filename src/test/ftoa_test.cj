@@ -6,7 +6,7 @@ import std.unittest.testmacro.*
 
 @Test
 public func ftoaTest() {
-    let t = testList(
+    testList(
         [
             ("200", ftoa(200.0), "200"),
             ("20", ftoa(20.0), "20"),
@@ -20,7 +20,7 @@ public func ftoaTest() {
 
 @Test
 public func ftoaWithDigitsTest() {
-    let te = testList(
+    testList(
         [
             ("1.23, 0", ftoaWithDigits(1.23, 0), "1"),
             ("20, 0", ftoaWithDigits(20.0, 0), "20"),

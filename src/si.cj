@@ -34,7 +34,7 @@ let revSIPrefixTable = revfmap(siPrefixTable)
 
 // revfmap reverses the map and precomputes the power multiplier
 public func revfmap(input: HashMap<Float64, String>): HashMap<String, Float64> {
-    var rv = HashMap<String, Float64>()
+    let rv = HashMap<String, Float64>()
     for ((k, v) in input) {
         rv[v] = pow(10.0, k)
     }

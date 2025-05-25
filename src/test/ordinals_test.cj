@@ -6,7 +6,7 @@ import std.unittest.testmacro.*
 
 @Test
 public func ordinalsTest() {
-    let t = testList(
+    testList(
         [
             ("0", ordinal(0), "0th"),
             ("1", ordinal(1), "1st"),

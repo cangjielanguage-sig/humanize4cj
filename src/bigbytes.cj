@@ -106,9 +106,9 @@ private func humanateBigBytes(s: Decimal, base: Decimal, sizes: Array<String>): 
     if (s < ten) {
         return "${s} B"
     }
-    var c = s
-    var (val, mag) = oomm(c, base, sizes.size - 1)
-    var suffix = sizes[mag]
+    let c = s
+    let (val, mag) = oomm(c, base, sizes.size - 1)
+    let suffix = sizes[mag]
     var f = val.format(".0").toString()
     if (val < 10.0) {
         f = val.format(".1").toString()

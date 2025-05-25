@@ -66,7 +66,7 @@ public func byteErrorsTest() {
 
 @Test
 public func bytesTest() {
-    let t = testList(
+    testList(
         [
             ("bytes(0)", bytes(0), "0 B"),
             ("bytes(1)", bytes(1), "1 B"),

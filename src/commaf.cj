@@ -30,12 +30,12 @@ public func bigCommaf(val: Decimal): String {
         v = -v
     }
 
-    var comma = ','
+    let comma = ','
 
     var v1 = v.toString()
     v1 = trimTrailingZeros(v1)
 
-    var parts = v1.split('.')
+    let parts = v1.split('.')
     var pos = 0
     if (parts[0].size % 3 != 0) {
         pos += parts[0].size % 3

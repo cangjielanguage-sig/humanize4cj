@@ -5,7 +5,7 @@ import std.collection.*
 import std.format.*
 import std.convert.*
 
-var renderFloatPrecisionMultipliers = [
+let renderFloatPrecisionMultipliers = [
     1.0,
     10.0,
     100.0,
@@ -17,7 +17,7 @@ var renderFloatPrecisionMultipliers = [
     100000000.0,
     1000000000.0
 ]
-var renderFloatPrecisionRounders = [
+let renderFloatPrecisionRounders = [
     0.5,
     0.05,
     0.005,
@@ -31,7 +31,7 @@ var renderFloatPrecisionRounders = [
 ]
 
 public func formatFloat(formatStr: String, n: Float64): String {
-    var format = formatStr.toRuneArray()
+    let format = formatStr.toRuneArray()
     if (n.isNaN()) {
         return "NaN"
     }
@@ -47,7 +47,7 @@ public func formatFloat(formatStr: String, n: Float64): String {
     var decimalStr = "."
     var thousandStr = ","
     var positiveStr = ""
-    var negativeStr = "-"
+    let negativeStr = "-"
 
     if (format.size > 0) {
 
@@ -57,7 +57,7 @@ public func formatFloat(formatStr: String, n: Float64): String {
         thousandStr = ""
 
         // collect indices of meaningful formatting directives
-        var formatIndx = ArrayList<Int>()
+        let formatIndx = ArrayList<Int>()
         for ((i, char) in enumerate(format)) {
             if (char != r'#' && char != r'0') {
                 formatIndx.append(i)
@@ -110,7 +110,7 @@ public func formatFloat(formatStr: String, n: Float64): String {
     }
 
     var n1 = n
-    var signStr: String
+    let signStr: String
     if (n1 >= 0.000000001) {
         signStr = positiveStr
     } else if (n1 <= -0.000000001) {

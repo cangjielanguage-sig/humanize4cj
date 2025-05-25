@@ -65,12 +65,10 @@ public func floatFormatTest() {
             12345.6789, "12,345.68")])
     for (test in panictests) {
         var didPanic = false
-        var message: Any
         try {
             // call the target function
-            _ = formatFloat(test.format, test.num)
-        } catch (err: Exception) {
-            message = err
+          formatFloat(test.format, test.num)
+        } catch (_: Exception) {
             didPanic = true
         }
         @Expect(didPanic, true)

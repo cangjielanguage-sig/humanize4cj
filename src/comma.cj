@@ -23,7 +23,7 @@ public func comma(val: Int): String {
         v = -v
     }
 
-    var parts = Array<String>(["", "", "", "", "", "", ""])
+    let parts = Array<String>(["", "", "", "", "", "", ""])
     var j = parts.size - 1
 
     while (v > 999) {
@@ -52,12 +52,12 @@ public func commaf(val: Float64): String {
         v = 0.0 - v
     }
 
-    var comma = ','
+    let comma = ','
 
     var v1 = "${v}"
     v1 = trimTrailingZeros(v1)
 
-    var parts = v1.split('.')
+    let parts = v1.split('.')
     var pos = 0
     if (parts[0].size % 3 != 0) {
         pos += parts[0].size % 3
@@ -98,12 +98,12 @@ public func bigComma(bi: BigInt): String {
         b = -b
     }
 
-    var athousand = BigInt(1000)
-    var c = b
-    var (_, m) = oom(c, athousand)
+    let athousand = BigInt(1000)
+    let c = b
+    let (_, m) = oom(c, athousand)
     //parts := make([]string, m+1)
-    var parts = ArrayList<String>()
-    for (i in 0..m + 1) {
+    let parts = ArrayList<String>()
+    for (_ in 0..m + 1) {
         parts.append("")
     }
     var j = parts.size - 1

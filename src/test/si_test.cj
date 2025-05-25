@@ -102,8 +102,8 @@ public func siTest() {
         let got = si(t.num, "F")
         @Expect(got, t.formatted)
 
-        var gotf: Float64
-        var gotu: String
+        let gotf: Float64
+        let gotu: String
         try {
             (gotf, gotu) = parseSI(t.formatted)
         } catch (e: Exception) {
@@ -120,10 +120,8 @@ public func siTest() {
     }
 
     // Parse error
-    var gotf: Float64
-    var gotu: String
     @ExpectThrows(try {
-		(gotf, gotu) = parseSI("x1.21JW") // 1.21 jigga whats
+	    parseSI("x1.21JW") // 1.21 jigga whats
     } catch (e: Exception) {
         throw e
 	})

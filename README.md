@@ -1,30 +1,19 @@
 <div align="center">
-<img alt="" src="https://raw.gitcode.com/naxida/cjnum/attachment/uploads/0454254b-8d77-4615-bf1c-ba30a7ad44f4/cjnum.jpg" />
+<h1>humanize4cj</h1>
 </div>
-
-<p></p>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.13-brightgreen" style="display: inline-block;" />
-<!-- <img alt="" src="https://img.shields.io/badge/cjcov-1.0%25-brightgreen" style="display: inline-block;" /> -->
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-<!-- <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" /> -->
 </p>
-
-<p></p>
-
-<div align="center">
-<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/f9ffe377-e653-4fa3-b03e-e6ade35594a3/MEGAPROJECT.jpg" />
-</div>
-
-<p></p>
 
 ## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
 
 ### 1.1 项目特性
 
-1. 这是一个用于 Cangjie 语言的数值美化库，有一些功能用于帮助人们更直观地理解时间与大小的概念。
+1. 这是一个用于 Cangjie 语言的编写的数据格式化工具库，提供"人性化"显示的功能,用于将数值、时间等信息转换为容易阅读的形式。
 
 2. 本项目基于 go 版本的 go-humanize(https://github.com/dustin/go-humanize)进行开发和改进，原项目是一个用于数值美化的开源库。本项目对其进行了移植，以适应仓颉环境的需求。
 
@@ -123,13 +112,6 @@ print("You owe ${humanize4cj.comma(6582491)}.\n") // You owe $6,582,491.
 
 #### 2.2.5 Ftoa
 更精简的浮点数格式化函数，可去除尾部的零。
-
-    0 -> 0th
-    1 -> 1st
-    2 -> 2nd
-    3 -> 3rd
-    4 -> 4th
-    [...]
 
 举例：
 ```cangjie

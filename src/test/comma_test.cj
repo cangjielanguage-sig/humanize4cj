@@ -8,7 +8,7 @@ import std.math.numeric.*
 
 @Test
 public func commasTest() {
-    let t = testList(
+    testList(
         [
             ("0", comma(0), "0"),
             ("10", comma(10), "10"),
@@ -41,7 +41,7 @@ public func commasTest() {
 
 @Test
 public func commafWithDigitsTest() {
-    let t = testList(
+    testList(
         [
             ("1.23, 0", commafWithDigits(1.23, 0), "1"),
             ("20, 0", commafWithDigits(20.0, 0), "20"),
@@ -54,7 +54,7 @@ public func commafWithDigitsTest() {
 
 @Test
 public func commafsTest() {
-    let t = testList(
+    testList(
         [
             ("minf64", commaf(Float64.MinNormal), "0"),
             ("0", commaf(0.0), "0"),
@@ -92,7 +92,7 @@ private func bigComma1(i: Int64): String {
 
 @Test
 public func bigCommaTest() {
-    let t = testList(
+    testList(
         [
             ("10,100,000", bigComma1(10100000), "10,100,000"),
             ("0", bigComma1(0), "0"),

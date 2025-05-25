@@ -5,15 +5,15 @@ import humanize4cj.*
 import std.core.*
 
 // These are included because they are common technical terms.
-var specialPlurals = HashMap<String, String>(
+let specialPlurals = HashMap<String, String>(
     [
         ("index", "indices"),
         ("matrix", "matrices"),
         ("vertex", "vertices")
     ]
 )
-var sibilantEndings = ArrayList<String>(["s", "sh", "tch", "x"])
-var isVowel = HashMap<Byte, Bool>(
+let sibilantEndings = ArrayList<String>(["s", "sh", "tch", "x"])
+let isVowel = HashMap<Byte, Bool>(
     [(65, true), (69, true), (73, true), (79, true), (85, true), (97, true), (101, true), (105, true), (111, true),
         (117, true)])
 

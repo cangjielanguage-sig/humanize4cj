@@ -15,7 +15,7 @@ public func ordinal(x: Int): String {
             if (x % 100 != 13) {
                 suffix = "rd"
             }
-        case _ => suffix
+        case _ => ()
     }
     return x.toString() + suffix
 }

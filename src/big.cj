@@ -7,7 +7,7 @@ public func oomm(n1: Decimal, b: Decimal, maxmag: Int): (Float64, Int) {
     var mag = 0
     var m = Decimal(0)
     while (n >= b) {
-        var tmp: BigInt
+        let tmp: BigInt
         (tmp, m) = n.divAndRem(b)
         n = Decimal(tmp)
         mag++

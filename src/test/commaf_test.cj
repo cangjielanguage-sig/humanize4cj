@@ -8,7 +8,7 @@ import std.math.*
 
 @Test
 public func bigCommafsTest() {
-    let t = testList(
+    testList(
         [
             ("0", bigCommaf(Decimal(0)), "0"),
             ("10.11", bigCommaf(Decimal(10.11)), "10.1099999999999994315658113919198513031005859375"),

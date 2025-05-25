@@ -84,7 +84,7 @@ public func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Du
     var l = 0
     var r = magnitudes.size - 1
     while (l <= r) {
-        var mid = (l + r) / 2
+        let mid = (l + r) / 2
         if (magnitudes[mid].D > diff) {
             r = mid - 1
         } else {
@@ -118,7 +118,7 @@ public func customRelTime(a: DateTime, b: DateTime, albl: String, blbl: String, 
     var args = mag.Format
     var escaped = false
     for (c in mag.Format) {
-        var ch = Rune(c)
+        let ch = Rune(c)
         if (escaped) {
             args = match (ch) {
                 case r's' => args.replace('%s', lbl)
