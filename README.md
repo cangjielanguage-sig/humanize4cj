@@ -178,7 +178,7 @@ english.wordSeries(["foo", "bar", "baz"], "and") // foo, bar and baz
 english.oxfordWordSeries(["foo", "bar", "baz"], "and") // foo, bar, and baz
 ```
 
-## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
+## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 3 参与贡献
 
 本项目由 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 实现并维护。技术支持和意见反馈请提Issue。
 
