@@ -33,7 +33,7 @@ let siPrefixTable = HashMap<Float64, String>(
 let revSIPrefixTable = revfmap(siPrefixTable)
 
 // revfmap reverses the map and precomputes the power multiplier
-public func revfmap(input: HashMap<Float64, String>): HashMap<String, Float64> {
+private func revfmap(input: HashMap<Float64, String>): HashMap<String, Float64> {
     let rv = HashMap<String, Float64>()
     for ((k, v) in input) {
         rv[v] = pow(10.0, k)
@@ -60,7 +60,7 @@ public func Init() {
 // See also: SI, ParseSI.
 //
 // e.g. ComputeSI(2.2345e-12) -> (2.2345, "p")
-public func computeSI(input: Float64): (Float64, String) {
+private func computeSI(input: Float64): (Float64, String) {
     if (input == 0.0) {
         return (0.0, "")
     }

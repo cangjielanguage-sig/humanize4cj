@@ -55,7 +55,7 @@ public func floatFormatTest() {
     }
 
     // Test a single integer
-    let got = formatFloat("#", 12345.0)
+    let got = formatInteger("#", 12345)
     @Expect(got, "12345.000000000")
 
     // Test the things that could panic
@@ -67,7 +67,7 @@ public func floatFormatTest() {
         var didPanic = false
         try {
             // call the target function
-          formatFloat(test.format, test.num)
+            formatFloat(test.format, test.num)
         } catch (_: Exception) {
             didPanic = true
         }

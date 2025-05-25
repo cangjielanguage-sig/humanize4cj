@@ -1,6 +1,6 @@
 package humanize4cj
 
-public func stripTrailingZeros(s: String): String {
+private func stripTrailingZeros(s: String): String {
     if (s.indexOf('.') == None) {
         return s
     }

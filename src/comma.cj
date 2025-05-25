@@ -5,6 +5,7 @@ import std.collection.*
 import std.io.*
 import std.math.numeric.*
 import std.format.*
+
 // Comma produces a string form of the given number in base 10 with
 // commas after every three orders of magnitude.
 //

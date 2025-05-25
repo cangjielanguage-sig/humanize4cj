@@ -80,7 +80,7 @@ public func relTime(a: DateTime, b: DateTime, albl: String, blbl: String): Strin
     return customRelTime(a, b, albl, blbl, defaultMagnitudes)
 }
 
-public func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration): Int {
+private func findFirstMagnitude(magnitudes: ArrayList<RelTimeMagnitude>, diff: Duration): Int {
     var l = 0
     var r = magnitudes.size - 1
     while (l <= r) {
