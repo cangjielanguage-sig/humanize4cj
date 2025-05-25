@@ -9,7 +9,7 @@
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 </p>
 
-## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
+## 1 介绍
 
 ### 1.1 项目特性
 
@@ -30,7 +30,7 @@
 - 浮点数优化输出（自动去除尾部零）
 - 科学计数法转换（SI单位智能匹配）
 
-## <img alt="" src="./doc/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
+## 2 架构
 
 ### 2.1 项目结构
 
@@ -160,7 +160,7 @@ english.wordSeries(["foo", "bar", "baz"], "and") // foo, bar and baz
 english.oxfordWordSeries(["foo", "bar", "baz"], "and") // foo, bar, and baz
 ```
 
-## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 3 参与贡献
+## 3 参与贡献
 
 本项目由 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 实现并维护。技术支持和意见反馈请提Issue。
 
